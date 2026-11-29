@@ -138,6 +138,14 @@ What breaks, and how the plugin protects the server:
   the state; `hns_safety_reset` clears the breaker after a fixed build is installed (then restart). `hns_safety 0` in
   hns-movement.cfg turns the breaker off.
 
+  29 Nov 2026: CS2's 24 Nov update (1.42.0.1, server version 2000950) added `ISource2Server::GameResetStringTables`, so
+  every later virtual moved one slot. Plugins built on the older SDK hooked `ApplyGameSettings` as if it were
+  `GameFrame` and crashed the server at boot, right after `CSource2Server::ApplyGameSettings game settings payload
+  received:` (CounterStrikeSharp before 1.0.381, MultiAddonManager before 1.7.5, and hns-movement). The breaker didn't
+  catch it because it only arms once a player is in game. Fixed by moving the SDK to s2sdk 64de8f6 ("Update
+  ISource2Server"), the same fix as CS2KZ 4a16b25. The `hns-movement crash report` header appears for any crash while
+  the plugin is loaded: read the frames below it (frame 0 is the reporter itself) before blaming the plugin.
+
 How to fix it:
 
 1. Check what CS2KZ (`KZGlobalTeam/cs2kz-metamod`) changed for the same update: usually an SDK bump, a few signatures
