@@ -23,6 +23,7 @@
 #include "hns/hns_movement.h"
 #include "hns/hns_gameplay.h"
 #include "hns/hns_hud.h"
+#include "hns/hns_fov.h"
 #include "hns/hns_commands.h"
 #include "hns/hns_weapons.h"
 #include "hns/hns_joinsound.h"
@@ -83,6 +84,7 @@ static KHook::Return<void> GameFramePre(ISource2Server *pThis, bool simulating, 
 	hns::gameplay::OnGameFrame();
 	hns::weapons::OnGameFrame();
 	hns::hud::OnGameFrame();
+	hns::fov::OnGameFrame();
 	return {KHook::Action::Ignore};
 }
 

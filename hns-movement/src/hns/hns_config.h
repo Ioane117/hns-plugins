@@ -92,6 +92,11 @@ namespace hns::config
 		f32 jsVolume = 0.75f;
 		// Print the detailed report (and per-strafe table) to console too.
 		bool jsConsole = true;
+		// ---- Per-player FOV (hns_fov.h, saved in cfg/hns-movement/player-fov.txt) ----
+		// Players pick their own field of view with !fov <value>.
+		bool fov = true;
+		i32 fovMin = 60;
+		i32 fovMax = 130;
 		// Swap CTs and Ts when the CTs win.
 		bool teamSwitch = false; // ChaseMod owns the team switch (see hns_compat.h)
 		// Also swap after this many T wins in a row. 0 = never.

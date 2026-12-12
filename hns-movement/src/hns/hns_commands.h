@@ -9,6 +9,7 @@
 //   hns_hud / !hud      turn your speed and key HUD on or off
 //   hns_js / !js        turn your jumpstats on or off
 //   hns_js_sound / !jssound  turn your jumpstat sounds on or off
+//   hns_fov_set / !fov <value|reset>  set your field of view (saved per SteamID)
 class CCommandContext;
 class CCommand;
 

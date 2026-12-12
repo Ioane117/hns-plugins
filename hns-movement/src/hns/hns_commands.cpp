@@ -9,6 +9,7 @@
 #include "hns_joinsound.h"
 #include "hns_eventsounds.h"
 #include "hns_safety.h"
+#include "hns_fov.h"
 #include "jumpstats/js_jumpstats.h"
 #include "utils/utils.h"
 
@@ -129,12 +130,15 @@ namespace hns::commands
 	{
 		const char *name;
 		void (*run)(CPlayerSlot slot);
+		// Commands that take arguments use this instead: args is the text after the command word.
+		void (*runArgs)(CPlayerSlot slot, const char *args) = nullptr;
 	};
 
 	static const ChatCommand chatCommands[] = {
 		{"hud", ToggleHud},
 		{"js", hns::jumpstats::ToggleReporting},
 		{"jssound", hns::jumpstats::ToggleSounds},
+		{"fov", nullptr, hns::fov::Command},
 	};
 
 	bool OnSay(const CCommandContext &context, const CCommand &args)
@@ -170,7 +174,19 @@ namespace hns::commands
 		{
 			if (V_stricmp(word, command.name) == 0)
 			{
-				command.run(slot);
+				if (command.runArgs)
+				{
+					const char *rest = text + 1 + len;
+					while (*rest == ' ')
+					{
+						rest++;
+					}
+					command.runArgs(slot, rest);
+				}
+				else
+				{
+					command.run(slot);
+				}
 				return prefix == '/';
 			}
 		}

@@ -3,6 +3,7 @@
 #include "hns_joinsound.h"
 #include "hns_eventsounds.h"
 #include "jumpstats/js_jumpstats.h"
+#include "hns_fov.h"
 #include "utils/utils.h"
 
 #include <cctype>
@@ -62,6 +63,9 @@ namespace hns::config
 			{"hns_js_sound_min_tier",   SettingDef::Int,   &settings.jsSoundMinTier,       "Lowest tier that plays a sound for the jumper (0 = never)."},
 			{"hns_js_volume",           SettingDef::Float, &settings.jsVolume,             "Jumpstat sound volume, 0-1."},
 			{"hns_js_console",          SettingDef::Bool,  &settings.jsConsole,            "1 = also print the detailed report and strafe table to console."},
+			{"hns_fov",                 SettingDef::Bool,  &settings.fov,                  "1 = players can set their own field of view with !fov <value> (saved per SteamID in player-fov.txt). 0 = off, everyone back to 90."},
+			{"hns_fov_min",             SettingDef::Int,   &settings.fovMin,               "Lowest FOV a player can pick with !fov."},
+			{"hns_fov_max",             SettingDef::Int,   &settings.fovMax,               "Highest FOV a player can pick with !fov."},
 			{"hns_team_switch",         SettingDef::Bool,  &settings.teamSwitch,           "1 = swap teams when the CTs win. Keep 0 when ChaseMod handles the team switch."},
 			{"hns_t_winstreak_switch",  SettingDef::Int,   &settings.tWinStreakSwitch,     "Also swap teams after this many T wins in a row. 0 = never."},
 			{"hns_rampbug_threshold",   SettingDef::Float, &settings.rampbugThreshold,     "Rampbug fix: dot product below which two normals are different planes (CS2KZ: 0.999)."},
@@ -160,6 +164,7 @@ namespace hns::config
 			hns::joinsound::Load();
 			hns::eventsounds::Load();
 			hns::jumpstats::Load();
+			hns::fov::Load();
 			return false;
 		}
 		std::string text(buffer.begin(), buffer.end());
@@ -201,6 +206,7 @@ namespace hns::config
 		hns::joinsound::Load();
 		hns::eventsounds::Load();
 		hns::jumpstats::Load();
+		hns::fov::Load();
 		return true;
 	}
 

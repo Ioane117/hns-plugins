@@ -118,6 +118,15 @@ defaults are CS2KZ Classic, which this server's movement settings outgrow. Sound
 its workshop addon 3469155349 mounted with MultiAddonManager. Players toggle with `!js` and `!jssound`. Not ported:
 failstats, jsalways, the HUD panel, strafe graphs and option menus. Redie ghosts never report.
 
+## FOV
+
+Any player can set their own field of view with `!fov <value>` in chat (`/fov` to keep it out of chat, or
+`hns_fov_set <value>` in console). `!fov` alone shows the current value and `!fov reset` goes back to CS2's 90. The plugin
+writes the controller's `m_iDesiredFOV` (the field CS2KZ's FOV option uses), so only that player's view changes. Choices
+are saved by SteamID64 in `cfg/hns-movement/player-fov.txt` and come back on reconnect and map change; the value is put back
+every frame if a respawn or team change resets it. Players who never chose are not touched. `hns_fov_min` / `hns_fov_max`
+(60 / 130) set the range, and `hns_fov 0` switches it off and puts everyone back to 90.
+
 ## After a CS2 update
 
 What breaks, and how the plugin protects the server:

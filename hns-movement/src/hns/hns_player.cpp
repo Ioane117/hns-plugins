@@ -3,6 +3,7 @@
 #include "hns_cvars.h"
 #include "hns_config.h"
 #include "hns_hud.h"
+#include "hns_fov.h"
 #include "hns_joinsound.h"
 #include "jumpstats/js_jumpstats.h"
 #include "hns_gameplay.h"
@@ -49,6 +50,7 @@ void HNSPlayer::Reset()
 	this->stats = {};
 	hns::hud::OnPlayerReset(this);
 	hns::joinsound::OnPlayerReset(this);
+	hns::fov::OnPlayerReset(this);
 }
 
 void HNSPlayer::OnPlayerActive()
